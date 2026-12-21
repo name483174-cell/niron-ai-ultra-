@@ -1,7 +1,9 @@
+
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
+
 app.use(express.json());
 app.use(express.static(__dirname));
 
@@ -20,11 +22,11 @@ app.post("/chat", async (req, res) => {
     }
 
     const response = await ai.models.generateContent({
-      Update Gemini model to 3.5 Flash Lite
+      model: "gemini-3.5-flash-lite",
       contents: message,
       config: {
         systemInstruction:
-          "You are NIRON AI ULTRA, developed by Mr Ritul. Reply naturally in Hindi, Hinglish and English. Be friendly, helpful and intelligent."
+          "You are NIRON AI PRO, developed by Ritul. Reply naturally in Hindi, Hinglish and English. Be friendly, helpful and intelligent."
       }
     });
 
@@ -33,7 +35,7 @@ app.post("/chat", async (req, res) => {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("Gemini Error:", error);
     res.status(500).json({
       error: "Gemini connection failed"
     });
@@ -41,5 +43,5 @@ app.post("/chat", async (req, res) => {
 });
 
 app.listen(process.env.PORT || 3000, () => {
-  console.log("NIRON AI ULTRA is running!");
+  console.log("NIRON AI PRO is running!");
 });
