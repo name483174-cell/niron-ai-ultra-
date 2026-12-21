@@ -21,7 +21,7 @@ app.post("/chat", async (req, res) => {
     }
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      Update Gemini model to 3.5 Flash Lite
       contents: message,
       config: {
         systemInstruction:
