@@ -1,0 +1,13 @@
+
+{
+  "name": "niron-ai-ultra",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "@google/genai": "^2.0.0"
+  }
+}
